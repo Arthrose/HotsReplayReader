@@ -3111,14 +3111,12 @@ document.querySelectorAll('.battleTag').forEach(function (el) {{
                     if (dbVersion is not null && (!emoticonsDb.TryGetValue(dbVersion, out Dictionary<string, string>? emoticons) || emoticons.Count == 0))
                         emoticonsDb[dbVersion] = EmoticonLoader.LoadAll(Init.DbDirectory!, dbVersion);
 
-                    htmlContent = string.Concat(
-                        HTMLGetHeader(),
-                        HTMLGetHeadTable(),
-                        Init.config!.DisplayMessages && (Init.config.DisplayFriendlyMessages || Init.config.DisplayEnnemyMessages) ? await HTMLGetChatMessages() : string.Empty,
-                        HTMLGetScoreTable(),
-                        HTMLGetTalentsTable(),
-                        HTMLGetFooter()
-                    );
+                    htmlContent = HTMLGetHeader();
+                    htmlContent += HTMLGetHeadTable();
+                    htmlContent += Init.config!.DisplayMessages && (Init.config.DisplayFriendlyMessages || Init.config.DisplayEnnemyMessages) ? await HTMLGetChatMessages() : string.Empty;
+                    htmlContent += HTMLGetScoreTable();
+                    htmlContent += HTMLGetTalentsTable();
+                    htmlContent += HTMLGetFooter();
 
                     this.Text = $"{formTitle} - {hotsReplay?.stormReplay?.Owner?.BattleTagName}";
                 }
